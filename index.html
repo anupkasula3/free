@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FreelancingInNepal.com — For Sale</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #0a0a0f;
+      color: #f0ede8;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .playfair { font-family: 'Playfair Display', serif; }
+
+    /* Animated gradient orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.18;
+      animation: drift 12s ease-in-out infinite alternate;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orb-1 { width: 600px; height: 600px; background: #c8963e; top: -150px; left: -150px; animation-delay: 0s; }
+    .orb-2 { width: 500px; height: 500px; background: #4f3d6b; top: 40%; right: -100px; animation-delay: -4s; }
+    .orb-3 { width: 400px; height: 400px; background: #1a6b5a; bottom: -100px; left: 30%; animation-delay: -8s; }
+
+    @keyframes drift {
+      0%   { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, 30px) scale(1.08); }
+    }
+
+    /* Noise texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .content { position: relative; z-index: 2; }
+
+    /* Gold shimmer animation */
+    @keyframes shimmer {
+      0%   { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    .gold-shimmer {
+      background: linear-gradient(90deg, #c8963e 0%, #f0d080 40%, #c8963e 60%, #e8b84b 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 4s linear infinite;
+    }
+
+    /* Price badge pulse */
+    @keyframes pulseBorder {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(200, 150, 62, 0.5), 0 0 40px rgba(200, 150, 62, 0.15); }
+      50%       { box-shadow: 0 0 0 8px rgba(200, 150, 62, 0), 0 0 60px rgba(200, 150, 62, 0.25); }
+    }
+    .price-badge { animation: pulseBorder 2.5s ease-in-out infinite; }
+
+    /* Fade + rise in */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(32px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { opacity: 0; animation: fadeUp 0.8s cubic-bezier(.22,.68,0,1.2) forwards; }
+    .delay-1 { animation-delay: 0.15s; }
+    .delay-2 { animation-delay: 0.30s; }
+    .delay-3 { animation-delay: 0.45s; }
+    .delay-4 { animation-delay: 0.60s; }
+    .delay-5 { animation-delay: 0.75s; }
+    .delay-6 { animation-delay: 0.90s; }
+
+    /* Domain display */
+    .domain-display {
+      font-size: clamp(2rem, 6vw, 4.2rem);
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+
+    /* Divider line */
+    .fancy-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(200,150,62,0.6), transparent);
+    }
+
+    /* Feature card */
+    .feature-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(200,150,62,0.15);
+      transition: all 0.3s ease;
+    }
+    .feature-card:hover {
+      background: rgba(200,150,62,0.06);
+      border-color: rgba(200,150,62,0.35);
+      transform: translateY(-3px);
+    }
+
+    /* CTA Button */
+    .cta-btn {
+      background: linear-gradient(135deg, #c8963e 0%, #e8b84b 50%, #c8963e 100%);
+      background-size: 200% auto;
+      transition: background-position 0.4s ease, transform 0.2s ease, box-shadow 0.3s ease;
+      box-shadow: 0 8px 32px rgba(200,150,62,0.35);
+    }
+    .cta-btn:hover {
+      background-position: right center;
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 48px rgba(200,150,62,0.5);
+    }
+    .cta-btn:active { transform: translateY(0) scale(0.99); }
+
+    /* Secondary btn */
+    .sec-btn {
+      border: 1px solid rgba(200,150,62,0.5);
+      color: #c8963e;
+      transition: all 0.3s ease;
+    }
+    .sec-btn:hover {
+      background: rgba(200,150,62,0.1);
+      border-color: #c8963e;
+    }
+
+    /* Tag pill */
+    .tag-pill {
+      background: rgba(200,150,62,0.1);
+      border: 1px solid rgba(200,150,62,0.25);
+      color: #d4a84a;
+    }
+
+    /* Stat block */
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #c8963e;
+    }
+
+    /* Countdown (decorative) */
+    .countdown-block {
+      background: rgba(200,150,62,0.06);
+      border: 1px solid rgba(200,150,62,0.2);
+    }
+
+    /* Escrow badge */
+    .secure-badge {
+      background: rgba(26, 107, 90, 0.15);
+      border: 1px solid rgba(26, 107, 90, 0.35);
+    }
+
+    /* Input */
+    .offer-input {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(200,150,62,0.25);
+      color: #f0ede8;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+    .offer-input:focus { border-color: #c8963e; }
+    .offer-input::placeholder { color: rgba(240,237,232,0.35); }
+
+    /* Ribbon */
+    .ribbon {
+      background: linear-gradient(90deg, #c8963e, #e8b84b);
+      clip-path: polygon(0 0, 100% 0, 92% 50%, 100% 100%, 0 100%, 8% 50%);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- MAIN CONTENT -->
+  <div class="content min-h-screen flex flex-col items-center justify-center px-5 py-20">
+
+    <!-- Top badge -->
+    <div class="fade-up delay-1 flex items-center gap-2 mb-8">
+      <span class="tag-pill text-xs font-medium tracking-widest uppercase px-4 py-1.5 rounded-full">
+        🏷️ Premium Domain For Sale
+      </span>
+    </div>
+
+    <!-- Domain name -->
+    <h1 class="fade-up delay-2 playfair domain-display text-center mb-2 leading-none">
+      <span class="gold-shimmer">FreelancingInNepal</span><span style="color:#c8963e;">.com</span>
+    </h1>
+
+    <!-- Tagline -->
+    <p class="fade-up delay-2 text-center text-base md:text-lg text-white/40 font-light tracking-wide mt-4 max-w-lg">
+      Nepal's most recognizable freelance domain — built for brands, platforms & visionaries.
+    </p>
+
+    <div class="fancy-divider w-64 my-10 fade-up delay-3"></div>
+
+    <!-- Price Block -->
+    <div class="fade-up delay-3 price-badge rounded-2xl px-10 py-7 mb-10 text-center"
+         style="background: rgba(200,150,62,0.07); border: 1px solid rgba(200,150,62,0.3);">
+      <p class="text-white/40 text-xs uppercase tracking-widest font-medium mb-2">Listed Price</p>
+      <div class="flex items-end justify-center gap-2">
+        <span class="playfair text-6xl md:text-7xl font-black gold-shimmer">$555</span>
+      </div>
+      <p class="text-white/30 text-xs mt-2 tracking-wider">One-time payment · Instant Transfer</p>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="fade-up delay-3 grid grid-cols-3 gap-6 mb-12 w-full max-w-xl text-center">
+      <div>
+        <div class="stat-num">7+</div>
+        <div class="text-white/35 text-xs uppercase tracking-widest mt-1">Char Length</div>
+      </div>
+      <div style="border-left:1px solid rgba(200,150,62,0.2); border-right:1px solid rgba(200,150,62,0.2);">
+        <div class="stat-num">.com</div>
+        <div class="text-white/35 text-xs uppercase tracking-widest mt-1">TLD</div>
+      </div>
+      <div>
+        <div class="stat-num">🇳🇵</div>
+        <div class="text-white/35 text-xs uppercase tracking-widest mt-1">Nepal Market</div>
+      </div>
+    </div>
+
+    <!-- Feature Cards -->
+    <div class="fade-up delay-4 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl w-full mb-12">
+
+      <div class="feature-card rounded-xl p-5">
+        <div class="text-2xl mb-3">🎯</div>
+        <h3 class="text-sm font-semibold mb-1 text-white/90">Niche Authority</h3>
+        <p class="text-white/35 text-xs leading-relaxed">Targets Nepal's booming freelance economy — instantly memorable and highly searchable.</p>
+      </div>
+
+      <div class="feature-card rounded-xl p-5">
+        <div class="text-2xl mb-3">📈</div>
+        <h3 class="text-sm font-semibold mb-1 text-white/90">SEO-Ready</h3>
+        <p class="text-white/35 text-xs leading-relaxed">Keyword-rich exact-match domain with strong organic ranking potential from day one.</p>
+      </div>
+
+      <div class="feature-card rounded-xl p-5">
+        <div class="text-2xl mb-3">⚡</div>
+        <h3 class="text-sm font-semibold mb-1 text-white/90">Fast Transfer</h3>
+        <p class="text-white/35 text-xs leading-relaxed">Domain transferred within 24 hours of confirmed payment. Auth code provided immediately.</p>
+      </div>
+
+    </div>
+
+    <!-- Use Cases -->
+    <div class="fade-up delay-4 w-full max-w-2xl mb-12">
+      <p class="text-white/30 text-xs uppercase tracking-widest text-center mb-4">Perfect For</p>
+      <div class="flex flex-wrap justify-center gap-2">
+        {['Freelance Marketplace', 'Job Board', 'Gig Platform', 'Agency Portfolio', 'Training Academy', 'Community Forum', 'SaaS Tool', 'Newsletter'].map(tag => `
+        <span class="tag-pill text-xs px-3 py-1.5 rounded-full">${tag}</span>
+        `).join('')}
+      </div>
+    </div>
+
+    <!-- Offer / Contact Form -->
+    <div class="fade-up delay-5 w-full max-w-md mb-8">
+      <div class="feature-card rounded-2xl p-7">
+        <h2 class="playfair text-xl font-bold text-center mb-1">Ready to Own It?</h2>
+        <p class="text-white/35 text-xs text-center mb-6">Send your details — we'll respond within a few hours.</p>
+
+        <div class="space-y-3">
+          <input type="text" placeholder="Your Full Name" class="offer-input w-full rounded-lg px-4 py-3 text-sm"/>
+          <input type="email" placeholder="Email Address" class="offer-input w-full rounded-lg px-4 py-3 text-sm"/>
+          <input type="text" placeholder="Offer Amount (USD) — listed at $555" class="offer-input w-full rounded-lg px-4 py-3 text-sm"/>
+          <textarea placeholder="Any message or questions..." rows="3" class="offer-input w-full rounded-lg px-4 py-3 text-sm resize-none"></textarea>
+        </div>
+
+        <button class="cta-btn w-full mt-5 py-3.5 rounded-xl text-sm font-semibold text-[#0a0a0f] tracking-wide">
+          Submit Offer — $555
+        </button>
+
+        <p class="text-white/20 text-xs text-center mt-4">Or email directly: <span class="text-[#c8963e]">sell@freelancinginnepal.com</span></p>
+      </div>
+    </div>
+
+    <!-- Secure Transfer -->
+    <div class="fade-up delay-5 secure-badge rounded-xl px-6 py-4 flex items-center gap-3 max-w-md w-full mb-10">
+      <span class="text-xl">🔒</span>
+      <div>
+        <p class="text-xs font-semibold text-emerald-400">Escrow & Secure Transfer Available</p>
+        <p class="text-white/30 text-xs mt-0.5">We support Escrow.com, Dan.com & direct transfer for buyer protection.</p>
+      </div>
+    </div>
+
+    <!-- Why this domain -->
+    <div class="fade-up delay-6 max-w-xl w-full text-center mb-10 px-4">
+      <div class="fancy-divider w-48 mx-auto mb-8"></div>
+      <p class="playfair text-2xl font-bold text-white/90 mb-3 italic">
+        "Nepal's freelance sector is growing 40% YoY."
+      </p>
+      <p class="text-white/30 text-sm leading-relaxed">
+        With Nepali freelancers among the fastest-growing on global platforms like Upwork and Fiverr,
+        owning <span class="text-[#c8963e] font-medium">FreelancingInNepal.com</span> positions your
+        brand as the definitive destination for the market.
+      </p>
+    </div>
+
+    <!-- Bottom ribbon -->
+    <div class="fade-up delay-6 text-center">
+      <div class="ribbon inline-block px-8 py-2 text-[#0a0a0f] text-xs font-bold tracking-widest uppercase rounded-sm">
+        Only $555 · One Owner · Act Now
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Populate use-case tags (JS fallback for the template literal above)
+    document.addEventListener('DOMContentLoaded', () => {
+      const tags = ['Freelance Marketplace','Job Board','Gig Platform','Agency Portfolio','Training Academy','Community Forum','SaaS Tool','Newsletter'];
+      const container = document.querySelector('.flex.flex-wrap.justify-center.gap-2');
+      if (container) {
+        container.innerHTML = tags.map(t =>
+          `<span class="tag-pill text-xs px-3 py-1.5 rounded-full">${t}</span>`
+        ).join('');
+      }
+
+      // Submit button interaction
+      const btn = document.querySelector('.cta-btn');
+      const inputs = document.querySelectorAll('.offer-input');
+      btn.addEventListener('click', () => {
+        const filled = [...inputs].every(i => i.value.trim().length > 0);
+        if (!filled) {
+          inputs.forEach(i => {
+            if (!i.value.trim()) i.style.borderColor = 'rgba(239,68,68,0.6)';
+            else i.style.borderColor = 'rgba(200,150,62,0.25)';
+          });
+          return;
+        }
+        btn.textContent = '✓ Offer Sent! We\'ll be in touch soon.';
+        btn.style.background = 'linear-gradient(135deg, #1a6b5a, #2d9e80)';
+        inputs.forEach(i => i.value = '');
+      });
+      inputs.forEach(i => i.addEventListener('focus', () => i.style.borderColor = '#c8963e'));
+    });
+  </script>
+</body>
+</html>
